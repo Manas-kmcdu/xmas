@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unrest Christmas Bash</title>
-<meta name="claude:search" content="Event website and sign-up form for the Unrest Christmas Bash on 26 December 2026. Delhi University students request an invite with their name, college, year, aux songs and Secret Santa answer while a gift is wrapped with their details on it. Red and deep green cut-paper Christmas scene with a bouncing animated title, a toy train, swinging baubles, fairy lights, a moving belt of gifts and bold white Helvetica type. Also: party registration page, RSVP, guest list.">
+<meta name="claude:search" content="Event website and sign-up form for the Unrest Christmas Bash on 26 December 2026. Delhi University students request an invite with their name, college, year, contact number, aux songs and Secret Santa answer while a gift is wrapped with their details on it. Red and deep green cut-paper Christmas scene with a bouncing animated title, a toy train, swinging baubles, fairy lights, a moving belt of gifts and bold white Helvetica type. Also: party registration page, RSVP, guest list.">
 <meta name="description" content="Unrest Christmas Bash, Saturday 26 December 2026, North Campus. Invite only, for Delhi University students. Request an invite.">
 <meta name="theme-color" content="#800c17">
 <style>
@@ -86,7 +86,7 @@ form{display:grid;gap:22px}
 label.t,legend{display:block;font-size:18px;margin:0 0 8px;padding:0}
 fieldset{border:0;margin:0;padding:0}
 textarea{display:block;resize:vertical;min-height:104px;padding:14px 18px!important;line-height:1.4!important}
-input[type=text],textarea{width:100%;height:58px;padding:0 18px;border:2px solid #fff;border-radius:4px;background:var(--pine);color:#fff;font:700 18px/1 Heros,"Helvetica Neue",Helvetica,Arial,sans-serif}
+input[type=text],input[type=tel],textarea{width:100%;height:58px;padding:0 18px;border:2px solid #fff;border-radius:4px;background:var(--pine);color:#fff;font:700 18px/1 Heros,"Helvetica Neue",Helvetica,Arial,sans-serif}
 .pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:10px}
 .pills input{position:absolute;opacity:0;width:1px;height:1px}
 .pills label{display:grid;place-items:center;height:52px;border:2px solid #fff;border-radius:4px;cursor:pointer;transition:background-color .15s ease-out,transform .12s ease-out}
@@ -96,7 +96,7 @@ label:has(input:focus-visible){outline:3px solid #fff;outline-offset:3px}
 form .btn{background:#ab1423;width:100%;min-height:62px;font-size:24px}
 form .btn[disabled]{opacity:.75;cursor:wait}
 .err{margin:6px 0 0;font-size:16px}.err:empty{display:none}
-.bad input[type=text],.bad textarea,.bad .pills label{border-color:var(--gold)}
+.bad input[type=text],.bad input[type=tel],.bad textarea,.bad .pills label{border-color:var(--gold)}
 #note{margin:0;font-size:16px}#note:empty{display:none}
 #done p{font-size:20px;margin:0 0 22px}#done h2{overflow-wrap:anywhere}#done[hidden],form[hidden]{display:none}
 #bench{width:100%;overflow:visible}
@@ -123,6 +123,7 @@ form .btn[disabled]{opacity:.75;cursor:wait}
           <label><input type="radio" id="y3" name="year" value="Third Year">Third</label>
           <label><input type="radio" id="y4" name="year" value="Fourth Year">Fourth</label>
         </div><p class="err" id="e-year" role="alert"></p></fieldset>
+        <div data-f="phone"><label class="t" for="phone">Contact number</label><input type="tel" id="phone" name="phone" inputmode="tel" maxlength="20" autocomplete="tel" aria-describedby="e-phone"><p class="err" id="e-phone" role="alert"></p></div>
         <div data-f="aux"><label class="t" for="aux">You're given the aux for 15 minutes. What songs are you playing?</label><textarea id="aux" name="aux" rows="3" maxlength="600" aria-describedby="e-aux"></textarea><p class="err" id="e-aux" role="alert"></p></div>
         <fieldset data-f="santa"><legend>If invited, would you also want to be a part of Secret Santa?</legend><div class="pills">
           <label><input type="radio" id="s1" name="santa" value="Yes">Yes</label>
@@ -151,9 +152,10 @@ footer p{margin:22px 16px 0}
 </footer>
 
 <script>
-/* Answers go straight to this Google Form. If you change a question there, update its entry number here. */
+/* Answers go straight to this Google Form. If you change a question there, update its entry number here.
+   phone needs the entry number of "Contact Number", like "entry.123456789". Until it is filled in, the site will not send, so no number is lost. */
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLScuBWmsRmvw3UTulMQAT0W5klcucqixoGx11CNuey-EbPYeWw/";
-const ENTRY = {name:"entry.971615047", college:"entry.448038404", year:"entry.1170288896", aux:"entry.1361654483", santa:"entry.1161219445"};
+const ENTRY = {name:"entry.971615047", college:"entry.448038404", year:"entry.1170288896", phone:"", aux:"entry.1361654483", santa:"entry.1161219445"};
 </script>
 <script>
 {
@@ -243,11 +245,13 @@ document.querySelectorAll('.scene').forEach(s=>seen.observe(s));
 
 /* ---------- form ---------- */
 $('colleges').innerHTML=['Acharya Narendra Dev College','Aryabhatta College','Atma Ram Sanatan Dharma College','Bharati College','Bhaskaracharya College of Applied Sciences','College of Vocational Studies','Cluster Innovation Centre','Daulat Ram College','Deen Dayal Upadhyaya College','Delhi College of Arts and Commerce','Dyal Singh College','Gargi College','Hansraj College','Hindu College','Indraprastha College for Women','Institute of Home Economics','Janki Devi Memorial College','Jesus and Mary College','Kalindi College','Kamala Nehru College','Keshav Mahavidyalaya','Kirori Mal College','Lady Irwin College','Lady Shri Ram College for Women','Lakshmibai College','Maharaja Agrasen College','Maitreyi College','Mata Sundri College for Women','Miranda House','Motilal Nehru College','P.G.D.A.V. College','Rajdhani College','Ram Lal Anand College','Ramanujan College','Ramjas College','Satyawati College','Shaheed Bhagat Singh College','Shaheed Rajguru College of Applied Sciences for Women','Shaheed Sukhdev College of Business Studies','Shivaji College','Shri Ram College of Commerce','Shyam Lal College','Shyama Prasad Mukherji College','Sri Aurobindo College','Sri Guru Gobind Singh College of Commerce','Sri Guru Nanak Dev Khalsa College','Sri Guru Tegh Bahadur Khalsa College','Sri Venkateswara College','St. Stephen\u2019s College','Swami Shraddhanand College','Vivekananda College','Zakir Husain Delhi College'].map(c=>`<option value="${c}">`).join('');
-const form=$('form'),read=()=>({name:$('name').value.trim(),college:$('college').value.trim(),year:form.querySelector('[name=year]:checked')?.value||'',aux:$('aux').value.trim(),santa:form.querySelector('[name=santa]:checked')?.value||''});
+// Indian mobiles become 10 plain digits; other countries need a + in front; anything else is not a number
+const tidy=s=>{const p=s.trim(),n=p.replace(/\D/g,'');if(!/^\+?[\d\s().-]+$/.test(p))return'';const m=n.match(p[0]==='+'?/^91([6-9]\d{9})$/:/^(?:0|91|0091)?([6-9]\d{9})$/);return m?m[1]:p[0]==='+'&&!n.startsWith('91')&&n.length>7&&n.length<16?'+'+n:''};
+const form=$('form'),read=()=>({name:$('name').value.trim(),college:$('college').value.trim(),year:form.querySelector('[name=year]:checked')?.value||'',phone:tidy($('phone').value),aux:$('aux').value.trim(),santa:form.querySelector('[name=santa]:checked')?.value||''});
 const cut=(s,n)=>s.length>n?s.slice(0,n-1).trimEnd()+'…':s;
 function paint(){const d=read();document.querySelectorAll('[data-on]').forEach(e=>e.classList.toggle('on',!!d[e.dataset.on]));
  if(d.name)$('g-name').textContent=cut(d.name.split(/\s+/)[0],10);$('g-college').textContent=cut(d.college,20);if(d.year)$('g-year').textContent={First:'1st',Second:'2nd',Third:'3rd',Fourth:'4th'}[d.year.split(' ')[0]];$('spy').classList.toggle('on',d.santa==='Yes'||d.santa==='Maybe')}
-const msg={name:'Add your name',college:'Add your college',year:'Pick your year',aux:'Name at least one song',santa:'Pick one'};
+const msg={name:'Add your name',college:'Add your college',year:'Pick your year',phone:'Add a valid 10-digit number',aux:'Name at least one song',santa:'Pick one'};
 function mark(k,bad){form.querySelector(`[data-f=${k}]`).classList.toggle('bad',bad);$('e-'+k).textContent=bad?msg[k]:''}
 form.addEventListener('input',e=>{paint();if(msg[e.target.name]&&read()[e.target.name])mark(e.target.name,false)});
 let busy=false,blocked=false;document.addEventListener('securitypolicyviolation',e=>{if(e.blockedURI.includes('docs.google.com'))blocked=true});
@@ -255,15 +259,16 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const
  Object.keys(msg).forEach(k=>mark(k,miss.includes(k)));if(miss.length){$({year:'y1',santa:'s1'}[miss[0]]||miss[0]).focus();return}
  busy=true;$('send').disabled=true;$('send').textContent='Wrapping it up';$('note').textContent='';
  try{
-  const c=new AbortController(),t=setTimeout(()=>c.abort(),20000),q=new URLSearchParams(Object.keys(ENTRY).map(k=>[ENTRY[k],d[k]]));
+  if(!ENTRY.phone)throw 0;
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),20000),q=new URLSearchParams(Object.keys(ENTRY).filter(k=>ENTRY[k]).map(k=>[ENTRY[k],d[k]]));
   try{await fetch(FORM+'formResponse',{method:'POST',mode:'no-cors',body:q,signal:c.signal})}finally{clearTimeout(t)}
   $('parcel').classList.add('go');
   await new Promise(r=>setTimeout(r,calm?0:1300));
   $('d-h').textContent=`Request sent, ${cut(d.name.split(/\s+/)[0],16)}`;
   $('d-p').textContent='The bash is invite only, so this is a request and not a confirmed spot.';
   form.reset();form.hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});
- }catch{const a=document.createElement('a');a.href=FORM+'viewform?usp=pp_url&'+new URLSearchParams(Object.keys(ENTRY).map(k=>[ENTRY[k],d[k]]));a.target='_blank';a.rel='noopener';a.textContent='send it on Google Forms';
-  $('note').replaceChildren(blocked?'This preview cannot send answers. The hosted site can. For now, ':'That did not go through. Try again, or ',a,'.')}
+ }catch{const a=document.createElement('a');a.href=FORM+'viewform?usp=pp_url&'+new URLSearchParams(Object.keys(ENTRY).filter(k=>ENTRY[k]).map(k=>[ENTRY[k],d[k]]));a.target='_blank';a.rel='noopener';a.textContent='send it on Google Forms';
+  $('note').replaceChildren(!ENTRY.phone?'The contact number is not connected to the form yet. For now, ':blocked?'This preview cannot send answers. The hosted site can. For now, ':'That did not go through. Try again, or ',a,'.')}
  busy=false;$('send').disabled=false;$('send').textContent='Send my request'});
 $('again').addEventListener('click',()=>{$('done').hidden=true;form.hidden=false;paint();$('parcel').classList.remove('go');$('parcel').classList.add('in');$('name').focus()});
 paint();
